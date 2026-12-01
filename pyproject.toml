@@ -34,11 +34,11 @@ dev = [
     "matplotlib>=3.10",
     "pandas>=2.2",
     "pre-commit>=4",
-    "pyright>=1.1.400",
     "pyyaml>=6",
     "pytest>=8",
     "pytest-cov>=6",
     "ruff>=0.12",
+    "ty>=1.0",
 ]
 docs = [
     "sphinx>=8",
@@ -65,10 +65,13 @@ markers = [
     "schema: compare implemented API contracts with the live Kalshi schemas",
 ]
 
-[tool.pyright]
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.src]
 include = ["fastkalshi"]
+# Analytics helpers: pandas/matplotlib stubs reject datetime axes and sums.
 exclude = ["fastkalshi/utils.py"]
-pythonVersion = "3.14"
 
 [tool.ruff]
 target-version = "py314"
